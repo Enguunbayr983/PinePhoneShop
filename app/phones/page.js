@@ -14,46 +14,58 @@ export default function Home() {
       try {
         const response = await fetch(API);
         const data = await response.json();
-        console.log(data.products);
 
         setPhones(data.products);
       } catch (error) {
         console.error("Error fetching phones:", error);
+      } finally {
+        setLoading(false);
       }
     };
-    setLoading(false);
+
     getAllPhones();
-    console.log(phones);
   }, []);
 
   return (
-    <div className="flex flex-col mt-6 bg-slate-100 p-5">
-      <div className="flex flex-col">
-        <h1 className="text-3xl font-bold">📱 Phones</h1>
-        <p className="text-xl font-semibold">
-          {phones.length} phones available
-        </p>
-      </div>
+    <main className="min-h-screen bg-slate-900 px-6 py-10">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-10 text-center">
+          <h1 className="text-3xl font-bold text-white">📱 Phones</h1>
+          <p className="mt-2 text-lg font-semibold text-slate-400">
+            {phones.length} phones available
+          </p>
+        </div>
 
-      {loading ? (
-        <p>Loading phones...</p>
-      ) : (
-        <div key={phones.id} className="grid grid-cols-4 gap-5">
-          {phones.map((phone) => (
-            <Link key={phone.id} href={`/phones/${phone.id}`}>
-              <div className="p-5 flex flex-col bg-white rounded-lg shadow">
+        {loading ? (
+          <p className="text-center text-white">Loading phones...</p>
+        ) : (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {phones.map((phone) => (
+              <Link
+                key={phone.id}
+                href={`/phones/${phone.id}`}
+                className="group rounded-xl bg-slate-800 p-5 shadow-md transition-all duration-200 hover:-translate-y-1 hover:bg-slate-700"
+              >
                 <img
                   src={phone.thumbnail}
-                  className="w-full h-40 object-contain"
+                  alt={phone.title}
+                  className="h-40 w-full object-contain"
                 />
 
-                <p className="font-bold">{phone.title}</p>
-                <p className="text-gray-400 font-semibold">${phone.price}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
+                <div className="mt-4">
+                  <p className="font-bold text-white transition-colors group-hover:text-blue-400">
+                    {phone.title}
+                  </p>
+
+                  <p className="mt-2 font-semibold text-slate-400">
+                    ${phone.price}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    </main>
   );
 }
