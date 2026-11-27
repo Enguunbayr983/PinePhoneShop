@@ -16,7 +16,7 @@ export default async function PhoneDetails({ params }) {
           >
             View Other Phones
           </Link>
-          <img src={data.thumbnail} className="w-full h-100 " />
+          <img src={data.thumbnail} className="w-[60%] h-100 " />
         </div>
         <div className="flex flex-col items-center justify-center gap-5 w-[50%]">
           <p className="font-bold text-gray-400 text-xl">{data.brand}</p>
@@ -26,7 +26,7 @@ export default async function PhoneDetails({ params }) {
           <p className="text-xl font-bold text-gray-400">{data.description}</p>
           <p className="text-3xl font-bold">{data.price}$</p>
 
-          <button className="rounded-xl font-bold text-white bg-orange-900 p-4">
+          <button className="rounded-xl font-bold text-white bg-slate-900 p-4">
             Buy
           </button>
         </div>

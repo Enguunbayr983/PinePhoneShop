@@ -40,7 +40,7 @@ export default function Home() {
       ) : (
         <div key={phones.id} className="grid grid-cols-4 gap-5">
           {phones.map((phone) => (
-            <Link href={`/phones/${phone.id}`}>
+            <Link key={phone.id} href={`/phones/${phone.id}`}>
               <div className="p-5 flex flex-col bg-white rounded-lg shadow">
                 <img
                   src={phone.thumbnail}
